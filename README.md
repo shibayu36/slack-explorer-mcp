@@ -27,6 +27,16 @@ A Model Context Protocol (MCP) server specialized in **retrieving information** 
     - `limit`: Number of replies to retrieve (1-1000, default: 100)
     - `cursor`: Pagination cursor
 
+- Channel History (`get_channel_history`)
+  - Get messages posted to a channel, newest first. Supports time range filtering and pagination. Thread replies are not included, so use `get_thread_replies` to get them.
+  - Parameters
+    - `channel_id`: Channel ID (required)
+    - `oldest`: Only get messages after this timestamp (e.g., "1234567890.123456")
+    - `latest`: Only get messages before this timestamp (e.g., "1234567890.123456")
+    - `inclusive`: Include messages with the same timestamp as `oldest` / `latest` (default: false)
+    - `limit`: Number of messages to retrieve (1-1000, default: 100)
+    - `cursor`: Pagination cursor
+
 - User Profiles (`get_user_profiles`)
   - Get profile information for multiple users in bulk. Retrieve display names, real names, email addresses, and other profile information by specifying a list of user IDs.
   - Parameters
