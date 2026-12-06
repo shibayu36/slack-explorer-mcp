@@ -13,6 +13,7 @@ type SlackClient interface {
 	SearchMessages(query string, params slack.SearchParameters) (*slack.SearchMessages, error)
 	SearchFiles(query string, params slack.SearchParameters) (*slack.SearchFiles, error)
 	GetConversationReplies(params *slack.GetConversationRepliesParameters) ([]slack.Message, bool, string, error)
+	GetConversationHistory(params *slack.GetConversationHistoryParameters) (*slack.GetConversationHistoryResponse, error)
 	GetUserProfile(userID string) (*slack.UserProfile, error)
 	GetUsers(ctx context.Context, options ...slack.GetUsersOption) ([]slack.User, error)
 	GetFileInfo(fileID string) (*slack.File, error)
@@ -55,6 +56,15 @@ func (c *slackClient) GetConversationReplies(params *slack.GetConversationReplie
 		return nil, false, "", c.mapError(err)
 	}
 	return messages, hasMore, nextCursor, nil
+}
+
+// GetConversationHistory retrieves messages posted to a channel
+func (c *slackClient) GetConversationHistory(params *slack.GetConversationHistoryParameters) (*slack.GetConversationHistoryResponse, error) {
+	history, err := c.client.GetConversationHistory(params)
+	if err != nil {
+		return nil, c.mapError(err)
+	}
+	return history, nil
 }
 
 // GetUserProfile retrieves a user's profile information

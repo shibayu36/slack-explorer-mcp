@@ -34,6 +34,15 @@ func (m *SlackClientMock) GetConversationReplies(params *slack.GetConversationRe
 	return msgs, args.Bool(1), args.String(2), args.Error(3)
 }
 
+func (m *SlackClientMock) GetConversationHistory(params *slack.GetConversationHistoryParameters) (*slack.GetConversationHistoryResponse, error) {
+	args := m.Called(params)
+	var res *slack.GetConversationHistoryResponse
+	if v := args.Get(0); v != nil {
+		res = v.(*slack.GetConversationHistoryResponse)
+	}
+	return res, args.Error(1)
+}
+
 func (m *SlackClientMock) GetUserProfile(userID string) (*slack.UserProfile, error) {
 	args := m.Called(userID)
 	var res *slack.UserProfile
