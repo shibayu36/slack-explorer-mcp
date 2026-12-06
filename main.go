@@ -136,6 +136,42 @@ Where channel_id and thread_ts are the values provided as input parameters`),
 		handler.GetThreadReplies,
 	)
 
+	// Add get_channel_history tool
+	s.AddTool(
+		mcp.NewTool("get_channel_history",
+			mcp.WithDescription(`Get messages posted to a channel in reverse chronological order (newest first). Use this when you want to read recent conversations in a channel, or messages within a specific time range. Thread replies are not included; use get_thread_replies with the ts of a message that has reply_count to read them.
+
+Note: To construct Slack permalinks from the response:
+- Use workspace_url from search_messages tool response
+- Message URL: {workspace_url}/archives/{channel_id}/p{ts without dot}
+Where channel_id is the value provided as input parameter`),
+			mcp.WithString("channel_id",
+				mcp.Required(),
+				mcp.Description("The ID of the channel (e.g., 'C1234567')"),
+			),
+			mcp.WithString("oldest",
+				mcp.Description("Only messages after this timestamp in format '1234567890.123456'"),
+			),
+			mcp.WithString("latest",
+				mcp.Description("Only messages before this timestamp in format '1234567890.123456'"),
+			),
+			mcp.WithBoolean("inclusive",
+				mcp.Description("Include messages with oldest or latest timestamps in results (default: false)"),
+				mcp.DefaultBool(false),
+			),
+			mcp.WithNumber("limit",
+				mcp.Description("Number of messages to retrieve (1-1000, default: 100)"),
+			),
+			mcp.WithString("cursor",
+				mcp.Description("Pagination cursor for next page of results"),
+			),
+			mcp.WithDestructiveHintAnnotation(false),
+			mcp.WithReadOnlyHintAnnotation(true),
+			mcp.WithOpenWorldHintAnnotation(true),
+		),
+		handler.GetChannelHistory,
+	)
+
 	// Add get_user_profiles tool
 	s.AddTool(
 		mcp.NewTool("get_user_profiles",
