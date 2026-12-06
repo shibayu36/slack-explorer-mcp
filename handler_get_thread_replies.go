@@ -116,38 +116,42 @@ func (h *Handler) convertToThreadResponse(messages []slack.Message, hasMore bool
 	}
 
 	for _, msg := range messages {
-		threadMsg := ThreadMessage{
-			User:      msg.User,
-			Text:      msg.Text,
-			Timestamp: msg.Timestamp,
-		}
-
-		if msg.ReplyCount > 0 {
-			threadMsg.ReplyCount = msg.ReplyCount
-		}
-
-		if len(msg.ReplyUsers) > 0 {
-			threadMsg.ReplyUsers = msg.ReplyUsers
-		}
-
-		if len(msg.Reactions) > 0 {
-			reactions := make([]Reaction, 0, len(msg.Reactions))
-			for _, reaction := range msg.Reactions {
-				reactions = append(reactions, Reaction{
-					Name:  reaction.Name,
-					Count: reaction.Count,
-					Users: reaction.Users,
-				})
-			}
-			threadMsg.Reactions = reactions
-		}
-
-		if len(msg.Attachments) > 0 {
-			threadMsg.Attachments = convertAttachments(msg.Attachments)
-		}
-
-		response.Messages = append(response.Messages, threadMsg)
+		response.Messages = append(response.Messages, convertMessage(msg))
 	}
 
 	return response
+}
+
+func convertMessage(msg slack.Message) ThreadMessage {
+	threadMsg := ThreadMessage{
+		User:      msg.User,
+		Text:      msg.Text,
+		Timestamp: msg.Timestamp,
+	}
+
+	if msg.ReplyCount > 0 {
+		threadMsg.ReplyCount = msg.ReplyCount
+	}
+
+	if len(msg.ReplyUsers) > 0 {
+		threadMsg.ReplyUsers = msg.ReplyUsers
+	}
+
+	if len(msg.Reactions) > 0 {
+		reactions := make([]Reaction, 0, len(msg.Reactions))
+		for _, reaction := range msg.Reactions {
+			reactions = append(reactions, Reaction{
+				Name:  reaction.Name,
+				Count: reaction.Count,
+				Users: reaction.Users,
+			})
+		}
+		threadMsg.Reactions = reactions
+	}
+
+	if len(msg.Attachments) > 0 {
+		threadMsg.Attachments = convertAttachments(msg.Attachments)
+	}
+
+	return threadMsg
 }
